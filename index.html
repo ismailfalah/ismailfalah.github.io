@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef6ff">
+  <meta name="description" content="Portfolio d’Ismail Fallah, concepteur et développeur de sites web en HTML et CSS.">
+  <title>Ismail Fallah — Développeur web & designer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #12233d;
+      --muted: #5d708a;
+      --blue: #246bdb;
+      --blue-deep: #1555ba;
+      --blue-soft: #eaf3ff;
+      --line: #dbe7f4;
+      --paper: #ffffff;
+      --canvas: #f6faff;
+      --shadow: 0 24px 72px rgba(39, 83, 139, .11);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .skip-link { position: absolute; left: -9999px; top: 10px; }
+    .skip-link:focus { left: 10px; z-index: 10; padding: 10px 14px; background: white; border-radius: 8px; }
+    header { padding: 22px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px; background: var(--blue); color: white; font-size: 14px; letter-spacing: -.06em; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 650; transition: color .18s ease; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-links .nav-cta { padding: 10px 17px; border-radius: 999px; color: white; background: var(--blue); }
+    .hero { padding: 52px 0 75px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); align-items: center; gap: 70px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 20px; color: var(--blue-deep); font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--blue); border-radius: 2px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 690px; margin-bottom: 22px; font-size: clamp(46px, 6.5vw, 76px); line-height: .99; letter-spacing: -.07em; }
+    h1 span { color: var(--blue); }
+    .hero-copy { max-width: 590px; margin-bottom: 29px; color: var(--muted); font-size: 19px; line-height: 1.7; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 49px; padding: 0 20px; border: 1px solid transparent; border-radius: 14px; text-decoration: none; font-size: 15px; font-weight: 750; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--blue); color: #fff; box-shadow: 0 9px 22px rgba(36, 107, 219, .2); }
+    .button-primary:hover { background: var(--blue-deep); }
+    .button-secondary { border-color: var(--line); background: #fff; color: var(--ink); }
+    .portrait-wrap { position: relative; width: min(100%, 370px); margin: 0 auto; }
+    .portrait-backdrop { position: absolute; inset: 22px -20px -18px 22px; border-radius: 42px; background: #dcecff; transform: rotate(4deg); }
+    .portrait-frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border: 8px solid white; border-radius: 38px; background: #18213e; box-shadow: var(--shadow); }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 43%; filter: brightness(1.14) saturate(.92); }
+    .portrait-caption { position: absolute; right: -28px; bottom: 25px; display: flex; align-items: center; gap: 11px; padding: 13px 17px; border: 1px solid rgba(219, 231, 244, .9); border-radius: 17px; background: #fff; box-shadow: 0 14px 35px rgba(23, 54, 94, .13); font-size: 13px; font-weight: 750; }
+    .caption-dot { width: 10px; height: 10px; border-radius: 50%; background: #40b987; box-shadow: 0 0 0 5px #e6f8f0; }
+    .quick-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
+    .fact { padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.8); color: #48617f; font-size: 13px; font-weight: 700; }
+    section { padding: 76px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 31px; }
+    .section-heading .eyebrow { margin-bottom: 13px; }
+    h2 { margin-bottom: 13px; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -.055em; }
+    .section-intro { margin-bottom: 0; color: var(--muted); font-size: 17px; }
+    .about { border-top: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
+    .about-note { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .about-note strong { display: block; margin-bottom: 7px; font-size: 24px; letter-spacing: -.04em; }
+    .about-note span { color: var(--muted); font-size: 14px; }
+    .about-text { color: var(--muted); font-size: 17px; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .skills { background: #eef6ff; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { min-height: 190px; padding: 25px; border: 1px solid #d7e7fb; border-radius: 21px; background: rgba(255,255,255,.83); }
+    .skill-icon { display: grid; width: 43px; height: 43px; margin-bottom: 18px; place-items: center; border-radius: 14px; background: var(--blue-soft); color: var(--blue); font-size: 13px; font-weight: 850; }
+    .skill-card h3 { margin-bottom: 7px; font-size: 18px; letter-spacing: -.025em; }
+    .skill-card p { margin-bottom: 0; color: var(--muted); font-size: 15px; }
+    .project { background: var(--canvas); }
+    .project-card { display: grid; grid-template-columns: .9fr 1.1fr; gap: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: #fff; box-shadow: 0 18px 52px rgba(39,83,139,.08); }
+    .project-visual { position: relative; display: grid; min-height: 330px; overflow: hidden; place-items: center; background: linear-gradient(145deg, #d8eaff, #f1f7ff 58%, #c8e0ff); }
+    .project-visual::before, .project-visual::after { position: absolute; content: ""; border: 1px solid rgba(36, 107, 219, .17); border-radius: 50%; }
+    .project-visual::before { width: 310px; height: 310px; }
+    .project-visual::after { width: 220px; height: 220px; }
+    .machine-card { position: relative; z-index: 1; width: 225px; padding: 23px; border: 1px solid rgba(255,255,255,.9); border-radius: 22px; background: rgba(255,255,255,.8); box-shadow: 0 18px 45px rgba(38,94,165,.15); transform: rotate(-4deg); }
+    .machine-label { color: var(--blue); font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .machine-title { margin: 11px 0 17px; font-size: 25px; line-height: 1.08; font-weight: 800; letter-spacing: -.05em; }
+    .machine-bars { display: grid; gap: 7px; }
+    .machine-bars i { display: block; height: 8px; border-radius: 8px; background: #dceaff; }
+    .machine-bars i:nth-child(2) { width: 76%; }
+    .machine-bars i:nth-child(3) { width: 55%; background: #b8d5fb; }
+    .project-content { padding: 40px; align-self: center; }
+    .project-content h3 { margin: 10px 0 14px; font-size: 32px; letter-spacing: -.05em; }
+    .project-content p { color: var(--muted); }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 25px; }
+    .project-tags span { padding: 7px 11px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-deep); font-size: 12px; font-weight: 750; }
+    .project-status { display: inline-flex; align-items: center; gap: 9px; color: #657992; font-size: 13px; font-weight: 700; }
+    .project-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #f0ae3c; }
+    .contact { padding: 45px 0 82px; }
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 36px; padding: 42px; border-radius: 28px; background: #142b4c; color: white; }
+    .contact-panel .eyebrow { color: #a8cdfc; }
+    .contact-panel .eyebrow::before { background: #83b5fb; }
+    .contact-panel h2 { max-width: 520px; margin-bottom: 12px; }
+    .contact-panel p { max-width: 500px; margin-bottom: 0; color: #c4d4e9; }
+    .contact-actions { display: grid; gap: 10px; min-width: 225px; }
+    .contact-actions .button-secondary { border-color: rgba(255,255,255,.2); background: transparent; color: #fff; }
+    footer { padding: 23px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    .footer-row a { color: var(--blue-deep); font-weight: 700; text-decoration: none; }
+    @media (max-width: 820px) {
+      .hero { padding-top: 31px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+      .hero-copy { max-width: 680px; }
+      .portrait-wrap { width: min(100%, 340px); }
+      .about-grid { grid-template-columns: 1fr; gap: 22px; }
+      .skill-grid { grid-template-columns: 1fr 1fr; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-visual { min-height: 260px; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+      .contact-actions { width: 100%; grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      header { padding: 15px 0; }
+      .nav { align-items: flex-start; }
+      .nav-links { justify-content: flex-end; flex-wrap: wrap; gap: 8px 14px; }
+      .nav-links a { font-size: 12px; }
+      .nav-links .nav-cta { padding: 7px 11px; }
+      .brand { font-size: 14px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .hero { padding: 37px 0 52px; }
+      h1 { font-size: clamp(43px, 13vw, 59px); }
+      .hero-copy { font-size: 17px; }
+      .portrait-wrap { width: min(86%, 310px); }
+      .portrait-caption { right: -15px; }
+      section { padding: 58px 0; }
+      .skill-grid { grid-template-columns: 1fr; }
+      .skill-card { min-height: auto; }
+      .project-content { padding: 27px 23px; }
+      .project-content h3 { font-size: 28px; }
+      .contact { padding: 25px 0 55px; }
+      .contact-panel { padding: 29px 23px; }
+      .contact-actions { grid-template-columns: 1fr; }
+      .footer-row { flex-direction: column; gap: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#accueil" aria-label="Ismail Fallah, accueil">
+        <span class="brand-mark">IF</span><span>Ismail Fallah</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a class="nav-cta" href="#contact">Me contacter</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu">
+    <section class="hero" id="accueil">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Portfolio · Développement web</p>
+          <h1>Des sites web <span>clairs</span>, pensés pour les gens.</h1>
+          <p class="hero-copy">Je suis Ismail Fallah, concepteur et développeur web. Je transforme les idées en sites soignés, avec une attention particulière au design et à l’intégration HTML et CSS.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#projets">Découvrir mes projets</a>
+            <a class="button button-secondary" href="mailto:ismailfalah770@gmail.com">Parlons de votre projet</a>
+          </div>
+          <div class="quick-facts" aria-label="En bref">
+            <span class="fact">1 an d’expérience</span>
+            <span class="fact">HTML &amp; CSS</span>
+            <span class="fact">Design + intégration</span>
+          </div>
+        </div>
+        <div class="portrait-wrap">
+          <div class="portrait-backdrop" aria-hidden="true"></div>
+          <div class="portrait-frame"><img src="assets/ismaiill.jpeg" alt="Portrait d’Ismail Fallah"></div>
+          <div class="portrait-caption"><span class="caption-dot" aria-hidden="true"></span>Ouvert aux opportunités</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="apropos">
+      <div class="wrap about-grid">
+        <div>
+          <p class="eyebrow">À propos</p>
+          <h2>Le design rencontre le code.</h2>
+          <div class="about-note"><strong>Ismail Fallah</strong><span>Concepteur &amp; développeur web</span></div>
+        </div>
+        <div class="about-text">
+          <p>Depuis un an, je conçois et réalise des sites web en travaillant à la fois leur apparence et leur intégration. J’utilise HTML et CSS pour créer des pages lisibles, cohérentes et adaptées à chaque projet.</p>
+          <p>La réalisation de projets concrets me permet d’approfondir ma pratique et de transformer les besoins en interfaces soignées. Mon approche : comprendre le besoin, soigner les détails visuels et construire une expérience simple à parcourir.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="competences">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Compétences</p>
+          <h2>Mes outils pour donner vie aux idées.</h2>
+          <p class="section-intro">Une base solide en création visuelle et intégration de pages web.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">HTML</div>
+            <h3>Structure web</h3>
+            <p>Des pages organisées avec une structure HTML claire et sémantique.</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">CSS</div>
+            <h3>Style &amp; mise en page</h3>
+            <p>Des interfaces harmonieuses, avec couleurs, typographie et mise en page soignées.</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">UI</div>
+            <h3>Conception visuelle</h3>
+            <p>Un regard design appliqué à chaque étape de la création du site.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="project" id="projets">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Projet sélectionné</p>
+          <h2>Du travail concret, du début à la finition.</h2>
+        </div>
+        <article class="project-card">
+          <div class="project-visual" aria-hidden="true">
+            <div class="machine-card">
+              <div class="machine-label">Easy Rental · Bouznika</div>
+              <div class="machine-title">L’équipement adapté à votre chantier.</div>
+              <div class="machine-bars"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="project-content">
+            <p class="eyebrow">Site vitrine</p>
+            <h3>Easy Rental</h3>
+            <p>Un site pour une entreprise de location et de vente de nacelles à Bouznika. J’ai conçu et réalisé le site, avec une présentation des équipements, des services et un parcours de demande de devis.</p>
+            <div class="project-tags"><span>Design web</span><span>HTML</span><span>CSS</span><span>Projet réalisé en autonomie</span></div>
+            <span class="project-status">Site encore en développement local</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Vous avez une idée à concrétiser&nbsp;?</h2>
+            <p>Je suis ouvert aux opportunités d’emploi et aux projets de création de sites web. Écrivez-moi pour en discuter.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="button button-primary" href="mailto:ismailfalah770@gmail.com">ismailfalah770@gmail.com</a>
+            <a class="button button-secondary" href="https://github.com/ismaiill77" target="_blank" rel="noreferrer">Voir mon GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>© 2026 Ismail Fallah. Tous droits réservés.</span>
+      <a href="#accueil">Retour en haut</a>
+    </div>
+  </footer>
+</body>
+</html>
+
